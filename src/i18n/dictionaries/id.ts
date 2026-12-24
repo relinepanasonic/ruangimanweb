@@ -12,7 +12,7 @@ const id = {
     home: {
       title: "Ruang Iman — Rumah untuk iman kita",
       description:
-        "Ruang Iman adalah rumah digital untuk umat Katolik Indonesia: tempat berkumpul, bertumbuh secara rohani bersama, dan saling terhubung antar pribadi maupun komunitas.",
+        "Ruang Iman: rumah digital umat Katolik Indonesia. Alkitab, doa, renungan, jadwal Misa, dan komunitas dalam satu aplikasi gratis.",
     },
     cerita: {
       title: "Cerita di balik Ruang Iman",
@@ -166,7 +166,7 @@ const id = {
   },
 
   founder: {
-    eyebrow: "Dari para pendiri",
+    eyebrow: "Dari Founder",
     heading: "Kenapa aku bikin Ruang Iman",
     paragraphs: [
       "Aku Nico Japar. Aku bukan pastor, bukan teolog. Aku cuma orang Katolik biasa yang lama memperhatikan satu hal yang mengganjal.",
@@ -180,18 +180,21 @@ const id = {
     name: "Nico Japar",
     role: "Founder Ruang Iman",
     cta: "Baca cerita lengkapnya",
-    // Rendered under Nico's note. Written in the third person on purpose: it is
-    // not Tony's own voice, and it only states what he does for the project.
     cofounder: {
-      eyebrow: "Co-Founder",
-      heading: "Dan satu lagi yang membuat rumah ini sampai ke umat.",
+      eyebrow: "Dari Co-Founder",
+      heading: "Kenapa aku bergabung dengan Ruang Iman",
       paragraphs: [
-        "Tony Chen bergabung sebagai Co-Founder Ruang Iman. Ia punya jaringan yang luas di antara komunitas-komunitas Katolik di seluruh Indonesia.",
-        "Aplikasi sebagus apa pun tidak berarti kalau tidak sampai ke umat. Tugas Tony adalah membawa Ruang Iman ke komunitas-komunitas itu, dari kelompok doa kecil sampai komunitas besar, supaya semakin banyak umat Katolik Indonesia punya satu rumah yang sama.",
+        "Aku Tony Chen. Bertahun-tahun aku bersyukur bisa berjalan bersama berbagai komunitas Katolik di Indonesia — dari kelompok doa kecil di lingkungan dan persekutuan kampus, sampai pelayanan paroki dan komunitas berskala nasional.",
+        "Di mana pun aku hadir, aku selalu melihat semangat yang luar biasa: orang-orang yang melayani dengan setia, berdoa dengan tulus, dan mencurahkan hatinya untuk komunitasnya. Tapi hampir setiap komunitas memikul pelayanannya sendiri-sendiri — terpisah oleh kota, paroki, atau sekadar belum punya satu tempat bersama untuk saling bertemu.",
+        "Waktu aku melihat apa yang Nico bangun lewat Ruang Iman, hatiku langsung tergerak. Ini bukan sekadar aplikasi biasa. Ini adalah jembatan yang selama ini dirindukan umat Katolik Indonesia — satu ruang tempat kita dari berbagai kota dan latar belakang akhirnya bisa saling menemukan.",
+        "Itu alasanku bergabung di proyek ini: untuk menghubungkan umat Katolik Indonesia dan membangun jembatan nyata antar setiap komunitas Katolik. Supaya kebaikan, acara, dan doa dari satu komunitas bisa menjangkau komunitas lain, dan tidak ada lagi yang berjalan atau melayani sendirian.",
+        "Aku sungguh percaya kita tidak pernah dipanggil untuk bertumbuh terpisah. Saat setiap komunitas saling menggandeng dan menguatkan satu sama lain, umat Katolik Indonesia bukan hanya makin banyak — kita menjadi kuat bersama.",
       ],
+      quote:
+        "Satu komunitas bisa menyalakan terang, tapi saat kita membangun jembatan antar komunitas, kita menjadi kuat bersama.",
       name: "Tony Chen",
       role: "Co-Founder Ruang Iman",
-      tags: ["Jaringan komunitas", "Penyebaran aplikasi"],
+      cta: "Baca cerita lengkapnya",
     },
   },
 
@@ -284,9 +287,9 @@ const id = {
     ],
   },
 
-  // "What's new": features shipped since the first ten. The first four have a
-  // real app screenshot (/whats-new/<shot>); the rest render as compact cards.
-  // `soon` marks something built but not yet released.
+  // "What's new": features shipped since the first ten. Each showcase item gets
+  // a phone frame (either a real screenshot in /whats-new/ or a bespoke in-app
+  // preview), followed by compact cards for the rest.
   whatsNew: {
     eyebrow: "Baru di Ruang Iman",
     heading: "Rumahnya makin hidup.",
@@ -296,6 +299,7 @@ const id = {
     showcase: [
       {
         shot: "4-rosario-3d.jpg",
+        mockup: undefined as "community" | "events" | undefined,
         icon: "hands",
         title: "Rosario 2D & 3D",
         body: "Berdoa Rosario dengan manik yang bercahaya. Geser dial untuk berpindah manik, dan ganti ke tampilan 3D kapan pun kamu mau.",
@@ -303,57 +307,39 @@ const id = {
       },
       {
         shot: "5-alkitab.jpg",
+        mockup: undefined as "community" | "events" | undefined,
         icon: "bible",
         title: "Alkitab yang bisa kamu dengarkan",
         body: "Baca dengan nyaman, atau putar tiap pasal dibacakan ayat demi ayat dengan sorotan, lengkap dengan pilihan kecepatan. Cari kata di seluruh Alkitab, atau langsung loncat ke ayat seperti Yeremia 31:3.",
         tags: ["Dibacakan", "Cari kata", "Ayat favorit"],
       },
-    ],
-    flows: [
       {
+        shot: undefined as string | undefined,
+        mockup: "community" as "community" | "events" | undefined,
         icon: "users",
-        title: "Buka komunitasmu untuk umat Ruang Iman",
-        intro: "Dari ide sampai kegiatan nyata. Semua langkahnya ada di Pusat Komunitas.",
-        steps: [
-          {
-            title: "Buat komunitasmu",
-            body: "Beri nama, logo, dan tagline, lalu tulis halaman Tentang yang bisa dibagikan ke WhatsApp.",
-          },
-          {
-            title: "Buka untuk pengguna Ruang Iman",
-            body: "Pilih terbuka untuk siapa saja, atau perlu persetujuan admin dengan pertanyaan pendaftaran sendiri.",
-          },
-          {
-            title: "Terima anggota",
-            body: "Setujui permintaan gabung, tambahkan anggota yang sudah punya akun, dan undang yang belum.",
-          },
-          {
-            title: "Jalankan kegiatan",
-            body: "Buat event, camp, dan Connect Group, lalu kelola panitia dan anggotanya.",
-          },
+        title: "Pusat Komunitas: Promosi, Ditemukan & Bertumbuh",
+        body: "Kekuatan utama Ruang Iman untuk setiap komunitas Katolik. Promosikan visi dan kegiatan komunitasmu, mudah ditemukan langsung oleh pengguna Ruang Iman di seluruh Indonesia, sambut anggota baru, buat event, camp, Connect Group, dan kelola semuanya di satu tempat.",
+        tags: [
+          "Promosi komunitas",
+          "Ditemukan umat",
+          "Buat event",
+          "Connect Group",
+          "Kelola anggota",
         ],
       },
       {
+        shot: undefined as string | undefined,
+        mockup: "events" as "community" | "events" | undefined,
         icon: "calendar",
-        title: "Tiket event dengan QR",
-        intro: "Dari pendaftaran sampai daftar hadir, tanpa kertas dan tanpa ribet.",
-        steps: [
-          {
-            title: "Bagikan tautan pendaftaran",
-            body: "Peserta mendaftar lewat tautan pendek tanpa perlu login. Akun Ruang Iman dibuatkan otomatis.",
-          },
-          {
-            title: "Tiket QR langsung jadi",
-            body: "Tiket tampil di layar dan bisa diunduh, siap ditunjukkan di pintu masuk.",
-          },
-          {
-            title: "Scan di pintu masuk",
-            body: "Panitia memindai QR untuk mencatat kehadiran, lengkap dengan waktu scan dan siapa yang memindai.",
-          },
-          {
-            title: "Unduh daftar hadir",
-            body: "Ekspor ke Excel atau PDF, atau cetak tiket A5 dan kartu nama dengan desain sendiri.",
-          },
+        title: "Produktivitas Event Lengkap",
+        body: "Bukan sekadar pendaftaran atau tiket QR. Kelola seluruh produktivitas acaramu dari awal sampai selesai: registrasi peserta, rapat panitia (meeting), penyusunan jadwal & rundown, komunikasi antar panitia (crew), auto data analitik kehadiran, hingga akuntansi event.",
+        tags: [
+          "Registrasi & QR",
+          "Meeting",
+          "Buat jadwal",
+          "Komunikasi crew",
+          "Auto data analitik",
+          "Akuntansi",
         ],
       },
     ],

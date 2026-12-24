@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocial } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHeader from "@/components/PageHeader";
@@ -37,7 +38,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       canonical: `/${lang}${path}`,
       languages: { id: `/id${path}`, en: `/en${path}`, "x-default": `/id${path}` },
     },
-    openGraph: { title, description },
+    ...pageSocial({ lang, path: `/${lang}${path}`, title, description }),
   };
 }
 

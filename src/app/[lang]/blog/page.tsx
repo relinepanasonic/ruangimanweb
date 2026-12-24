@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocial } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import PostCard from "@/components/PostCard";
@@ -25,10 +26,7 @@ export async function generateMetadata({
       canonical: `/${lang}/blog`,
       languages: { id: "/id/blog", en: "/en/blog", "x-default": "/id/blog" },
     },
-    openGraph: {
-      title: dict.meta.blog.title,
-      description: dict.meta.blog.description,
-    },
+    ...pageSocial({ lang, path: `/${lang}/blog`, title: dict.meta.blog.title, description: dict.meta.blog.description }),
   };
 }
 

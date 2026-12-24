@@ -12,6 +12,13 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
  *
  * Mounted once in the root layout. Renders nothing.
  */
+let activeLenis: Lenis | null = null;
+
+/** Returns the active Lenis instance, if smooth scrolling is enabled. */
+export function getLenis(): Lenis | null {
+  return activeLenis;
+}
+
 export default function SmoothScrollProvider() {
   useEffect(() => {
     const prefersReducedMotion = window.matchMedia(
@@ -29,6 +36,7 @@ export default function SmoothScrollProvider() {
       easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       touchMultiplier: 1.6,
     });
+    activeLenis = lenis;
 
     lenis.on("scroll", ScrollTrigger.update);
 
@@ -47,6 +55,7 @@ export default function SmoothScrollProvider() {
 
     return () => {
       gsap.ticker.remove(raf);
+      activeLenis = null;
       lenis.destroy();
     };
   }, []);

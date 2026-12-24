@@ -1,14 +1,12 @@
 import FeatureIcon from "../FeatureIcon";
 import Reveal from "../Reveal";
 import AppButton from "../AppButton";
+import WhatsNewPhoneScreen from "./WhatsNewPhoneScreen";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 /**
- * "What's new": the features added after the first ten. Four get a real app
- * screenshot in a phone frame (alternating sides), the rest are compact cards.
- *
- * Screenshots are captured from the app (see `public/whats-new/`), never
- * generated — same rule as the feature slider.
+ * "What's new": the features added after the first ten. Each flagship feature
+ * sits beside a phone frame (alternating sides), followed by compact cards.
  */
 export default function WhatsNew({ dict }: { dict: Dictionary }) {
   const w = dict.whatsNew;
@@ -51,15 +49,22 @@ export default function WhatsNew({ dict }: { dict: Dictionary }) {
                       "0 40px 80px -24px rgba(0,0,0,0.9), 0 0 0 1px rgba(255,255,255,0.07), inset 0 1px 0 rgba(255,255,255,0.16), 0 0 90px -30px rgba(214,176,114,0.35)",
                   }}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={`/whats-new/${item.shot}`}
-                    alt={item.title}
-                    width={720}
-                    height={1280}
-                    loading="lazy"
-                    className="block aspect-[9/16] w-full rounded-[2rem] bg-brand-dark object-cover object-top"
-                  />
+                  {item.shot ? (
+                    /* eslint-disable-next-line @next/next/no-img-element */
+                    <img
+                      src={`/whats-new/${item.shot}`}
+                      alt={item.title}
+                      width={720}
+                      height={1280}
+                      loading="eager"
+                      decoding="async"
+                      className="block aspect-[9/16] w-full rounded-[2rem] bg-brand-dark object-cover object-top"
+                    />
+                  ) : item.mockup ? (
+                    <div className="aspect-[9/16] w-full overflow-hidden rounded-[2rem] bg-brand-dark">
+                      <WhatsNewPhoneScreen type={item.mockup} />
+                    </div>
+                  ) : null}
                 </div>
               </div>
 
@@ -93,49 +98,7 @@ export default function WhatsNew({ dict }: { dict: Dictionary }) {
           ))}
         </div>
 
-        {/* Step-by-step features: how a community goes live, and how an event
-            sells and checks in tickets. No screenshots, just the process. */}
-        <div className="mt-24 space-y-8 sm:mt-32">
-          {w.flows.map((flow) => (
-            <Reveal
-              key={flow.title}
-              as="article"
-              className="rounded-3xl border border-brand-gold/20 bg-brand-surface/60 p-6 sm:p-10"
-            >
-              <div className="flex items-center gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-brand-gold/25 bg-brand-gold/10 text-brand-gold">
-                  <FeatureIcon name={flow.icon} className="h-6 w-6" />
-                </span>
-                <h3 className="text-balance text-[clamp(1.4rem,3vw,2rem)] font-bold leading-tight tracking-[-0.03em] text-brand-light">
-                  {flow.title}
-                </h3>
-              </div>
-              <p className="mt-4 max-w-2xl text-[1.05rem] leading-[1.8] text-brand-muted">
-                {flow.intro}
-              </p>
-              <ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {flow.steps.map((step, i) => (
-                  <li
-                    key={step.title}
-                    className="rounded-2xl border border-white/8 bg-brand-bg/60 p-5"
-                  >
-                    <span className="font-serif text-sm italic text-brand-gold/70">
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-                    <h4 className="mt-2 text-base font-bold text-brand-light">
-                      {step.title}
-                    </h4>
-                    <p className="mt-2 text-[0.92rem] leading-[1.65] text-brand-muted">
-                      {step.body}
-                    </p>
-                  </li>
-                ))}
-              </ol>
-            </Reveal>
-          ))}
-        </div>
-
-        <ul className="mt-16 grid gap-4 sm:mt-20 sm:grid-cols-2 lg:grid-cols-4">
+        <ul className="mt-20 grid gap-4 sm:mt-24 sm:grid-cols-2 lg:grid-cols-4">
           {w.more.map((item, i) => (
             <Reveal
               key={item.title}

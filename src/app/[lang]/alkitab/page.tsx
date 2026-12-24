@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocial } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import CTASection from "@/components/home/CTASection";
 import BibleBrowser from "@/components/bible/BibleBrowser";
@@ -21,10 +22,7 @@ export async function generateMetadata({
       canonical: `/${lang}/alkitab`,
       languages: { id: "/id/alkitab", en: "/en/alkitab", "x-default": "/id/alkitab" },
     },
-    openGraph: {
-      title: dict.meta.alkitab.title,
-      description: dict.meta.alkitab.description,
-    },
+    ...pageSocial({ lang, path: `/${lang}/alkitab`, title: dict.meta.alkitab.title, description: dict.meta.alkitab.description }),
   };
 }
 

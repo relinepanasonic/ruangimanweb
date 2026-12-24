@@ -426,8 +426,10 @@ export default function HeroDock({
               // than a srcset, and it is a single LCP asset.
               // eslint-disable-next-line @next/next/no-img-element
               <img
-                src="/founder.png"
+                src="/founder.webp"
                 alt=""
+                fetchPriority="high"
+                decoding="async"
                 onError={() => setPortraitFailed(true)}
                 className="h-[31svh] w-auto object-contain md:h-[46svh] lg:h-[64svh]"
                 style={{

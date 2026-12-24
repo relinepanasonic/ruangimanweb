@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { notFound } from "next/navigation";
 import "../globals.css";
@@ -22,6 +22,13 @@ const inter = Inter({
 export function generateStaticParams() {
   return locales.map((lang) => ({ lang }));
 }
+
+// Colours the browser bar on phones to match the page instead of flashing white.
+export const viewport: Viewport = {
+  themeColor: "#0e1013",
+  width: "device-width",
+  initialScale: 1,
+};
 
 export async function generateMetadata({
   params,
@@ -152,7 +159,7 @@ export default async function RootLayout({
                   name: SITE_NAME,
                   url: APP_URL,
                   applicationCategory: "LifestyleApplication",
-                  operatingSystem: "Web, iOS, Android",
+                  operatingSystem: "Web, Android",
                   description: dict.meta.home.description,
                   author: [
                     { "@type": "Person", name: FOUNDER },

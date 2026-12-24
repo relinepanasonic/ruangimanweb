@@ -11,7 +11,7 @@ const en: Dictionary = {
     home: {
       title: "Ruang Iman — A home for our faith",
       description:
-        "Ruang Iman is a digital home for Catholics in Indonesia: a place to gather, to grow spiritually together, and to finally be connected — person to person, community to community.",
+        "Ruang Iman is a free digital home for Catholics in Indonesia: Bible, prayer, daily readings, Mass times and communities in one place.",
     },
     cerita: {
       title: "The story behind Ruang Iman",
@@ -157,7 +157,7 @@ const en: Dictionary = {
   },
 
   founder: {
-    eyebrow: "From the founders",
+    eyebrow: "From the Founder",
     heading: "Why I built Ruang Iman",
     paragraphs: [
       "I'm Nico Japar. I'm not a priest and I'm not a theologian. I'm an ordinary Catholic who spent a long time noticing one thing that wouldn't leave me alone.",
@@ -171,15 +171,20 @@ const en: Dictionary = {
     role: "Founder of Ruang Iman",
     cta: "Read the full story",
     cofounder: {
-      eyebrow: "Co-Founder",
-      heading: "And one more person who gets this home out to the people.",
+      eyebrow: "From the Co-Founder",
+      heading: "Why I joined Ruang Iman",
       paragraphs: [
-        "Tony Chen joined as Co-Founder of Ruang Iman. He is well connected across Catholic communities throughout Indonesia.",
-        "An app, however good, means little if it never reaches the people. Tony's job is to bring Ruang Iman to those communities, from small prayer groups to large communities, so that more Indonesian Catholics have one shared home.",
+        "I'm Tony Chen. For years I've been blessed to walk alongside Catholic communities across Indonesia — from small neighbourhood prayer groups and campus fellowships to large parish and nationwide ministries.",
+        "Everywhere I went, I saw the same extraordinary fire: people serving faithfully, praying deeply, and pouring their hearts into their communities. Yet almost every community was carrying its mission alone — separated by city, parish, or simply never having a shared place to meet.",
+        "When I saw what Nico was building with Ruang Iman, something clicked immediately. This wasn't just another app. It was the bridge our Church in Indonesia has been longing for — a space where Indonesian Catholics from every island and background can finally find each other.",
+        "That is why I joined this project: to help connect Indonesian Catholics and build a real bridge between every Catholic community. When the goodness, events, and prayers of one community can reach another, nobody has to walk or serve in isolation anymore.",
+        "I truly believe we were never meant to grow apart. When our communities stand shoulder to shoulder and lift each other up, Indonesian Catholics don't just grow in number — we become strong together.",
       ],
+      quote:
+        "One community can spark a light, but when we build bridges between every community, we become strong together.",
       name: "Tony Chen",
       role: "Co-Founder of Ruang Iman",
-      tags: ["Community network", "Spreading the app"],
+      cta: "Read the full story",
     },
   },
 
@@ -273,6 +278,7 @@ const en: Dictionary = {
     showcase: [
       {
         shot: "4-rosario-3d.jpg",
+        mockup: undefined,
         icon: "hands",
         title: "Rosary in 2D & 3D",
         body: "Pray the Rosary with glowing beads. Swipe the dial to move bead by bead, and switch to the 3D view whenever you like.",
@@ -280,57 +286,39 @@ const en: Dictionary = {
       },
       {
         shot: "5-alkitab.jpg",
+        mockup: undefined,
         icon: "bible",
         title: "A Bible you can listen to",
         body: "Read comfortably, or play any chapter read aloud verse by verse with highlighting and a speed you choose. Search every word, or jump straight to a verse like Jeremiah 31:3.",
         tags: ["Read aloud", "Word search", "Favourite verses"],
       },
-    ],
-    flows: [
       {
+        shot: undefined,
+        mockup: "community",
         icon: "users",
-        title: "Open your community to Ruang Iman users",
-        intro: "From an idea to real activity. Every step lives in the Community Center.",
-        steps: [
-          {
-            title: "Create your community",
-            body: "Give it a name, a logo and a tagline, then write an About page you can share on WhatsApp.",
-          },
-          {
-            title: "Open it to Ruang Iman users",
-            body: "Choose open to anyone, or admin approval with your own sign-up questions.",
-          },
-          {
-            title: "Welcome members",
-            body: "Approve join requests, add members who already have an account, and invite those who do not.",
-          },
-          {
-            title: "Run your activities",
-            body: "Create events, camps and Connect Groups, then manage the crew and the members.",
-          },
+        title: "Community Center: Promote, Get Found & Grow",
+        body: "Our strength for every Catholic community. Promote your mission and activities, get discovered directly by Ruang Iman users across Indonesia, welcome members, create events, camps and Connect Groups, and much more — all in one place.",
+        tags: [
+          "Community promotion",
+          "Found by users",
+          "Create events",
+          "Connect Groups",
+          "Member hub",
         ],
       },
       {
+        shot: undefined,
+        mockup: "events",
         icon: "calendar",
-        title: "Event ticketing with QR",
-        intro: "From registration to attendance, paperless and simple.",
-        steps: [
-          {
-            title: "Share the sign-up link",
-            body: "People register through a short link without logging in. A Ruang Iman account is created for them automatically.",
-          },
-          {
-            title: "QR ticket, instantly",
-            body: "The ticket appears on screen and can be downloaded, ready to show at the door.",
-          },
-          {
-            title: "Scan at the entrance",
-            body: "Organisers scan the QR to record attendance, with the scan time and who scanned.",
-          },
-          {
-            title: "Download the attendance list",
-            body: "Export to Excel or PDF, or print A5 tickets and business-card tickets with your own design.",
-          },
+        title: "All-in-One Event Productivity",
+        body: "Far more than registration alone. Run the entire event workspace end to end: participant registration & QR check-in, committee meetings, scheduling & rundowns, crew communication, automatic attendance data analytics, and built-in event accounting.",
+        tags: [
+          "Registration & QR",
+          "Meetings",
+          "Make schedule",
+          "Crew communication",
+          "Auto data analytics",
+          "Accounting",
         ],
       },
     ],

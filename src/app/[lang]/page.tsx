@@ -48,10 +48,10 @@ export default async function HomePage({
               what the reach is made of. */}
           <VoicesWall dict={dict} />
         </div>
+        <CTASection dict={dict} />
         <div id="blog">
           <BlogTeaser posts={posts} lang={locale} dict={dict} />
         </div>
-        <CTASection dict={dict} />
       </div>
     </>
   );

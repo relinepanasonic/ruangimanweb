@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocial } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import FeatureIcon from "@/components/FeatureIcon";
@@ -21,10 +22,7 @@ export async function generateMetadata({
       canonical: `/${lang}/fitur`,
       languages: { id: "/id/fitur", en: "/en/fitur", "x-default": "/id/fitur" },
     },
-    openGraph: {
-      title: dict.meta.fitur.title,
-      description: dict.meta.fitur.description,
-    },
+    ...pageSocial({ lang, path: `/${lang}/fitur`, title: dict.meta.fitur.title, description: dict.meta.fitur.description }),
   };
 }
 

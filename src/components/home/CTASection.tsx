@@ -3,6 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import AppButton from "../AppButton";
+import { getLenis } from "../SmoothScrollProvider";
 import type { Dictionary } from "@/i18n/get-dictionary";
 
 /**
@@ -60,27 +61,53 @@ export default function CTASection({ dict }: { dict: Dictionary }) {
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // The pre-reveal pose. Set now (before first paint) and restored every
-      // time the section leaves the viewport, so a second approach starts from
-      // the same nothing the first one did.
+      let revealed = false;
+      let videoEnded = false;
+      let buttonShown = false;
+      let unlocked = false;
+      let started = false;
+      let deadline = 0;
+
+      // The pre-reveal pose. Set now (before first paint) and restored when
+      // the visitor scrolls back above the section, so a second approach starts
+      // from the same closed door.
       const arm = () => {
         gsap.killTweensOf([title, cta, flash]);
         gsap.set(title, { scale: 0.26, autoAlpha: 0, filter: "blur(20px)" });
         gsap.set(cta, { autoAlpha: 0, y: 34 });
         gsap.set(flash, { autoAlpha: 0 });
         revealed = false;
+        videoEnded = false;
+        buttonShown = false;
+        unlocked = false;
+        started = false;
       };
 
-      let revealed = false;
-      let deadline = 0;
       arm();
 
-      const reveal = () => {
-        if (revealed) return;
+      const tryUnlock = () => {
+        if (videoEnded && buttonShown) {
+          unlocked = true;
+        }
+      };
+
+      const reveal = (forceVideoDone = false) => {
+        if (forceVideoDone) {
+          videoEnded = true;
+        }
+        if (revealed) {
+          tryUnlock();
+          return;
+        }
         revealed = true;
         window.clearTimeout(deadline);
         gsap
-          .timeline()
+          .timeline({
+            onComplete: () => {
+              buttonShown = true;
+              tryUnlock();
+            },
+          })
           // The bloom of light as we come through the opening.
           .to(flash, { autoAlpha: 1, duration: 0.16, ease: "power2.out" })
           .to(
@@ -102,6 +129,22 @@ export default function CTASection({ dict }: { dict: Dictionary }) {
           );
       };
 
+      const startPlayback = () => {
+        if (started || unlocked) return;
+        started = true;
+        try {
+          video.currentTime = 0;
+        } catch {
+          // currentTime can throw before any data is buffered — the load()
+          // from the preload observer plus the play() below sort it out.
+        }
+        // Muted autoplay is normally allowed, but iOS Low Power Mode blocks
+        // it outright — in which case show the copy straight away rather
+        // than trapping the visitor at an unplayable doorway.
+        video.play().catch(() => reveal(true));
+        deadline = window.setTimeout(() => reveal(true), REVEAL_DEADLINE_MS);
+      };
+
       // Fetch the clip a viewport early, so it is ready to play on arrival.
       const preload = new IntersectionObserver(
         ([entry]) => {
@@ -113,58 +156,133 @@ export default function CTASection({ dict }: { dict: Dictionary }) {
       );
       preload.observe(section);
 
-      // Wait until the section genuinely owns the screen before rolling. At a
-      // lower threshold the clip started while it was still a sliver at the
-      // bottom of the viewport, so a slow scroller arrived to find the door
-      // already open and the whole approach missed. Not disconnected on the
-      // first hit — leaving and re-entering runs the whole thing again.
-      let inView = false;
+      // Start the clip once the doorway owns most of the viewport.
       const start = new IntersectionObserver(
         ([entry]) => {
-          if (entry.isIntersecting === inView) return;
-          inView = entry.isIntersecting;
-
-          if (!inView) {
+          if (entry.isIntersecting) {
+            startPlayback();
+          } else if (entry.boundingClientRect.top > window.innerHeight * 0.85) {
+            // Visitor scrolled back ABOVE the section — reset so the doorway
+            // plays again on their next descent. Scrolling BELOW after unlock
+            // leaves it finished.
             window.clearTimeout(deadline);
             video.pause();
             arm();
-            return;
           }
-
-          arm();
-          try {
-            video.currentTime = 0;
-          } catch {
-            // currentTime can throw before any data is buffered — the load()
-            // from the preload observer plus the play() below sort it out.
-          }
-          // Muted autoplay is normally allowed, but iOS Low Power Mode blocks
-          // it outright — in which case show the copy straight away rather
-          // than leaving a doorway with nothing on it.
-          video.play().catch(reveal);
-          deadline = window.setTimeout(reveal, REVEAL_DEADLINE_MS);
         },
         { threshold: 0.7 },
       );
       start.observe(section);
 
+      // Downward scroll gate: while locked, prevent scrolling past the top of
+      // this section into the blog/footer until the video finishes AND the CTA
+      // button has appeared. Scrolling back UP is always allowed.
+      const sectionTopY = () =>
+        Math.round(window.scrollY + section.getBoundingClientRect().top);
+
+      const isAtOrPastGate = () => section.getBoundingClientRect().top <= 8;
+
+      const clampToSection = () => {
+        const lockY = sectionTopY();
+        if (window.scrollY > lockY) {
+          const lenis = getLenis();
+          if (lenis) {
+            lenis.scrollTo(lockY, { immediate: true, force: true });
+          }
+          window.scrollTo(0, lockY);
+        }
+      };
+
+      const onScroll = () => {
+        if (unlocked) return;
+        if (section.getBoundingClientRect().top <= 0) {
+          startPlayback();
+          clampToSection();
+        }
+      };
+
+      const onWheel = (e: WheelEvent) => {
+        if (unlocked || e.deltaY <= 0) return;
+        if (isAtOrPastGate()) {
+          e.preventDefault();
+          e.stopPropagation();
+          startPlayback();
+          clampToSection();
+        }
+      };
+
+      let touchStartY = 0;
+      const onTouchStart = (e: TouchEvent) => {
+        touchStartY = e.touches[0]?.clientY ?? 0;
+      };
+      const onTouchMove = (e: TouchEvent) => {
+        if (unlocked) return;
+        const currentY = e.touches[0]?.clientY ?? touchStartY;
+        const scrollingDown = currentY < touchStartY;
+        if (scrollingDown && isAtOrPastGate()) {
+          e.preventDefault();
+          e.stopPropagation();
+          startPlayback();
+          clampToSection();
+        }
+      };
+
+      const onKeyDown = (e: KeyboardEvent) => {
+        if (unlocked) return;
+        const downKey =
+          e.key === "ArrowDown" ||
+          e.key === "PageDown" ||
+          e.key === "End" ||
+          (e.key === " " && !e.shiftKey);
+        if (downKey && isAtOrPastGate()) {
+          e.preventDefault();
+          e.stopPropagation();
+          startPlayback();
+          clampToSection();
+        }
+      };
+
       const onTime = () => {
         const { currentTime, duration } = video;
         if (!duration || !Number.isFinite(duration)) return;
-        if (currentTime / duration >= REVEAL_AT) reveal();
+        if (currentTime / duration >= REVEAL_AT) reveal(false);
       };
 
+      const onEnded = () => {
+        videoEnded = true;
+        reveal(true);
+      };
+
+      const onError = () => reveal(true);
+
       video.addEventListener("timeupdate", onTime);
-      video.addEventListener("ended", reveal);
-      video.addEventListener("error", reveal);
+      video.addEventListener("ended", onEnded);
+      video.addEventListener("error", onError);
+
+      window.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("wheel", onWheel, { capture: true, passive: false });
+      window.addEventListener("touchstart", onTouchStart, {
+        capture: true,
+        passive: true,
+      });
+      window.addEventListener("touchmove", onTouchMove, {
+        capture: true,
+        passive: false,
+      });
+      window.addEventListener("keydown", onKeyDown, { capture: true });
 
       return () => {
         preload.disconnect();
         start.disconnect();
         window.clearTimeout(deadline);
         video.removeEventListener("timeupdate", onTime);
-        video.removeEventListener("ended", reveal);
-        video.removeEventListener("error", reveal);
+        video.removeEventListener("ended", onEnded);
+        video.removeEventListener("error", onError);
+        window.removeEventListener("scroll", onScroll);
+        window.removeEventListener("wheel", onWheel, { capture: true });
+        window.removeEventListener("touchstart", onTouchStart, { capture: true });
+        window.removeEventListener("touchmove", onTouchMove, { capture: true });
+        window.removeEventListener("keydown", onKeyDown, { capture: true });
       };
     });
 

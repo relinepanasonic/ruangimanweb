@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocial } from "@/lib/seo";
 import Link from "next/link";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
@@ -29,10 +30,7 @@ export async function generateMetadata({
         "x-default": "/id/jadwal-misa",
       },
     },
-    openGraph: {
-      title: dict.meta.jadwalMisa.title,
-      description: dict.meta.jadwalMisa.description,
-    },
+    ...pageSocial({ lang, path: `/${lang}/jadwal-misa`, title: dict.meta.jadwalMisa.title, description: dict.meta.jadwalMisa.description }),
   };
 }
 

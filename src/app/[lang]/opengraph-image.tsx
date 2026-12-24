@@ -83,7 +83,7 @@ export default async function OpengraphImage({
         </div>
 
         <div style={{ fontSize: 24, color: "#C6B9A3" }}>
-          {dict.footer.madeBy} {FOUNDERS_CREDIT}
+          {`${dict.footer.madeBy} ${FOUNDERS_CREDIT}`}
         </div>
       </div>
     ),

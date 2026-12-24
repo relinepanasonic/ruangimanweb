@@ -116,13 +116,17 @@ function Avatar({
       className={`relative grid shrink-0 place-items-center overflow-hidden rounded-full bg-linear-to-br from-brand-gold/70 to-brand-gold/25 font-semibold text-brand-dark ${className}`}
     >
       {voice.initials}
-      <span
-        className={`absolute inset-0 bg-cover bg-center transition-[filter] duration-500 ${
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={`/people/${voice.slug}.jpeg`}
+        alt=""
+        loading="lazy"
+        decoding="async"
+        className={`absolute inset-0 h-full w-full object-cover object-center transition-[filter] duration-500 ${
           desaturate
             ? "grayscale [[data-center]_&]:grayscale-0 [[data-glow]_&]:grayscale-0"
             : ""
         }`}
-        style={{ backgroundImage: `url(/people/${voice.slug}.jpeg)` }}
       />
     </span>
   );
@@ -178,9 +182,13 @@ function Card({
               <source src={`/people/${voice.slug}.mp4`} type="video/mp4" />
             </video>
           ) : (
-            <span
-              className={`absolute inset-0 bg-cover bg-center transition-[filter] duration-500 ${mono}`}
-              style={{ backgroundImage: `url(/people/${voice.slug}2.jpeg)` }}
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={`/people/${voice.slug}2.jpeg`}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className={`absolute inset-0 h-full w-full object-cover object-center transition-[filter] duration-500 ${mono}`}
             />
           )}
           {/* A faint floor of gradient so the headline underneath never fights

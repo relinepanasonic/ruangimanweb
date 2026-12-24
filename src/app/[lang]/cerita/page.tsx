@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageSocial } from "@/lib/seo";
 import PageHeader from "@/components/PageHeader";
 import Reveal from "@/components/Reveal";
 import CTASection from "@/components/home/CTASection";
@@ -21,10 +22,7 @@ export async function generateMetadata({
       canonical: `/${lang}/cerita`,
       languages: { id: "/id/cerita", en: "/en/cerita", "x-default": "/id/cerita" },
     },
-    openGraph: {
-      title: dict.meta.cerita.title,
-      description: dict.meta.cerita.description,
-    },
+    ...pageSocial({ lang, path: `/${lang}/cerita`, title: dict.meta.cerita.title, description: dict.meta.cerita.description }),
   };
 }
 
@@ -85,7 +83,7 @@ export default async function StoryPage({
           <Reveal>
             <div className="grid gap-4 sm:grid-cols-2">
               {[
-                { name: FOUNDER, role: dict.founder.role, photo: "/founder.png" },
+                { name: FOUNDER, role: dict.founder.role, photo: "/founder.webp" },
                 {
                   name: COFOUNDER,
                   role: dict.founder.cofounder.role,
@@ -104,13 +102,25 @@ export default async function StoryPage({
                 </div>
               ))}
             </div>
-            <div className="mt-6 space-y-4">
+            <div className="mt-8 space-y-5">
+              <h2 className="text-balance text-[clamp(1.5rem,3.4vw,2.25rem)] font-bold leading-tight tracking-[-0.03em] text-brand-light">
+                {dict.founder.cofounder.heading}
+              </h2>
               {dict.founder.cofounder.paragraphs.map((p, i) => (
                 <p key={i} className="text-[1.05rem] leading-[1.85] text-brand-muted">
                   {p}
                 </p>
               ))}
             </div>
+            <blockquote className="mt-10 border-l-2 border-brand-gold pl-6 sm:pl-8">
+              <p className="font-serif text-[clamp(1.35rem,3vw,2rem)] italic leading-[1.4] text-brand-surface-beige">
+                “{dict.founder.cofounder.quote}”
+              </p>
+              <footer className="mt-5 text-sm text-brand-muted">
+                — <span className="text-brand-light">{COFOUNDER}</span>,{" "}
+                {dict.founder.cofounder.role}
+              </footer>
+            </blockquote>
           </Reveal>
         </div>
       </article>

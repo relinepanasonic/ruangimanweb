@@ -6,7 +6,7 @@ export const APP_URL =
 
 /** This marketing site's own origin — canonicals, OG tags, sitemap. */
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.ruangiman.com"
 ).replace(/\/$/, "");
 
 export const SITE_NAME = "Ruang Iman";

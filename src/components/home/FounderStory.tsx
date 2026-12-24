@@ -5,9 +5,97 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/get-dictionary";
 import { href } from "@/lib/site";
 
+type SpeechBlock = {
+  eyebrow: string;
+  heading: string;
+  paragraphs: readonly string[];
+  quote: string;
+  name: string;
+  role: string;
+  cta: string;
+  photo: string;
+};
+
 /**
- * Nico's own voice, set apart from the marketing sections: warmer ground,
- * a narrower measure, and the pull-quote in Georgia italic — the app's serif.
+ * Shared editorial speech layout so both Nico and Tony stand as equal voices:
+ * eyebrow, bold display heading, unhurried paragraphs, Georgia italic pull-quote,
+ * and avatar signature row.
+ */
+function FounderSpeech({
+  speech,
+  lang,
+}: {
+  speech: SpeechBlock;
+  lang: Locale;
+}) {
+  return (
+    <div>
+      <Reveal>
+        <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-gold">
+          {speech.eyebrow}
+        </p>
+      </Reveal>
+
+      <Reveal delay={0.08}>
+        <h2 className="mt-6 text-balance text-[clamp(1.9rem,4.6vw,3.25rem)] font-bold leading-[1.06] tracking-[-0.035em] text-brand-light">
+          {speech.heading}
+        </h2>
+      </Reveal>
+
+      <div className="mt-10 space-y-6">
+        {speech.paragraphs.map((paragraph, index) => (
+          <Reveal key={index} delay={0.06 * index} as="p">
+            <span className="block text-[1.05rem] leading-[1.85] text-brand-muted">
+              {paragraph}
+            </span>
+          </Reveal>
+        ))}
+      </div>
+
+      <Reveal delay={0.1} from="scale">
+        <blockquote className="mt-14 border-l-2 border-brand-gold pl-6 sm:pl-8">
+          <p className="font-serif text-[clamp(1.3rem,3vw,1.9rem)] italic leading-[1.4] text-brand-surface-beige">
+            “{speech.quote}”
+          </p>
+        </blockquote>
+      </Reveal>
+
+      <Reveal delay={0.15}>
+        <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <div className="flex items-center gap-3.5">
+            <FounderAvatar name={speech.name} photo={speech.photo} />
+            <span>
+              <span className="block text-sm font-semibold text-brand-light">
+                {speech.name}
+              </span>
+              <span className="block text-xs text-brand-muted">
+                {speech.role}
+              </span>
+            </span>
+          </div>
+
+          <Link
+            href={href(lang, "story")}
+            className="group inline-flex items-center gap-2 text-sm font-medium text-brand-gold transition-colors hover:text-brand-gold-hover"
+          >
+            {speech.cta}
+            <span
+              aria-hidden="true"
+              className="transition-transform duration-300 group-hover:translate-x-1"
+            >
+              →
+            </span>
+          </Link>
+        </div>
+      </Reveal>
+    </div>
+  );
+}
+
+/**
+ * Nico's and Tony's own voices, set apart from the marketing sections with
+ * identical editorial weight: warmer ground, narrower measure, and pull-quotes
+ * in Georgia italic — the app's serif.
  */
 export default function FounderStory({
   lang,
@@ -16,6 +104,28 @@ export default function FounderStory({
   lang: Locale;
   dict: Dictionary;
 }) {
+  const nico: SpeechBlock = {
+    eyebrow: dict.founder.eyebrow,
+    heading: dict.founder.heading,
+    paragraphs: dict.founder.paragraphs,
+    quote: dict.founder.quote,
+    name: dict.founder.name,
+    role: dict.founder.role,
+    cta: dict.founder.cta,
+    photo: "/founder.webp",
+  };
+
+  const tony: SpeechBlock = {
+    eyebrow: dict.founder.cofounder.eyebrow,
+    heading: dict.founder.cofounder.heading,
+    paragraphs: dict.founder.cofounder.paragraphs,
+    quote: dict.founder.cofounder.quote,
+    name: dict.founder.cofounder.name,
+    role: dict.founder.cofounder.role,
+    cta: dict.founder.cofounder.cta,
+    photo: "/tony.jpg",
+  };
+
   return (
     <section className="grain relative overflow-hidden bg-brand-bg px-5 py-28 sm:px-8 sm:py-36">
       <div
@@ -28,104 +138,11 @@ export default function FounderStory({
       />
 
       <div className="mx-auto max-w-3xl">
-        <Reveal>
-          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-gold">
-            {dict.founder.eyebrow}
-          </p>
-        </Reveal>
+        <FounderSpeech speech={nico} lang={lang} />
 
-        <Reveal delay={0.08}>
-          <h2 className="mt-6 text-balance text-[clamp(1.9rem,4.6vw,3.25rem)] font-bold leading-[1.06] tracking-[-0.035em] text-brand-light">
-            {dict.founder.heading}
-          </h2>
-        </Reveal>
-
-        <div className="mt-10 space-y-6">
-          {dict.founder.paragraphs.map((paragraph, index) => (
-            <Reveal key={index} delay={0.06 * index} as="p">
-              <span className="block text-[1.05rem] leading-[1.85] text-brand-muted">
-                {paragraph}
-              </span>
-            </Reveal>
-          ))}
+        <div className="mt-24 border-t border-white/10 pt-24 sm:mt-28 sm:pt-28">
+          <FounderSpeech speech={tony} lang={lang} />
         </div>
-
-        <Reveal delay={0.1} from="scale">
-          <blockquote className="mt-14 border-l-2 border-brand-gold pl-6 sm:pl-8">
-            <p className="font-serif text-[clamp(1.3rem,3vw,1.9rem)] italic leading-[1.4] text-brand-surface-beige">
-              “{dict.founder.quote}”
-            </p>
-          </blockquote>
-        </Reveal>
-
-        <Reveal delay={0.15}>
-          <div className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <div className="flex items-center gap-3.5">
-              <FounderAvatar name={dict.founder.name} photo="/founder.png" />
-              <span>
-                <span className="block text-sm font-semibold text-brand-light">
-                  {dict.founder.name}
-                </span>
-                <span className="block text-xs text-brand-muted">
-                  {dict.founder.role}
-                </span>
-              </span>
-            </div>
-
-            <Link
-              href={href(lang, "story")}
-              className="group inline-flex items-center gap-2 text-sm font-medium text-brand-gold transition-colors hover:text-brand-gold-hover"
-            >
-              {dict.founder.cta}
-              <span
-                aria-hidden="true"
-                className="transition-transform duration-300 group-hover:translate-x-1"
-              >
-                →
-              </span>
-            </Link>
-          </div>
-        </Reveal>
-
-        <Reveal delay={0.1}>
-          <div className="mt-20 rounded-3xl border border-brand-gold/20 bg-brand-surface/60 p-6 sm:p-9">
-            <div className="flex items-center gap-4">
-              <FounderAvatar
-                name={dict.founder.cofounder.name}
-                photo="/tony.jpg"
-                size={56}
-              />
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.24em] text-brand-gold">
-                  {dict.founder.cofounder.eyebrow}
-                </p>
-                <p className="mt-1 text-lg font-bold text-brand-light">
-                  {dict.founder.cofounder.name}
-                </p>
-              </div>
-            </div>
-            <h3 className="mt-6 text-balance text-[clamp(1.4rem,3vw,2rem)] font-bold leading-tight tracking-[-0.03em] text-brand-light">
-              {dict.founder.cofounder.heading}
-            </h3>
-            <div className="mt-5 space-y-4">
-              {dict.founder.cofounder.paragraphs.map((p, i) => (
-                <p key={i} className="text-[1.05rem] leading-[1.85] text-brand-muted">
-                  {p}
-                </p>
-              ))}
-            </div>
-            <ul className="mt-6 flex flex-wrap gap-2">
-              {dict.founder.cofounder.tags.map((t) => (
-                <li
-                  key={t}
-                  className="rounded-full border border-brand-gold/25 bg-brand-gold/8 px-3 py-1 text-xs font-semibold text-brand-gold"
-                >
-                  {t}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </Reveal>
       </div>
     </section>
   );

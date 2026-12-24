@@ -39,6 +39,9 @@ function pickLocale(request: NextRequest): string {
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // The 3D Intensi Doa garden is proxied via next.config rewrites and has no locale.
+  if (pathname === "/intensidoa" || pathname.startsWith("/intensidoa/")) return;
+
   const hasLocale = locales.some(
     (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
   );
